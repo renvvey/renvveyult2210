@@ -5,7 +5,7 @@ module.exports = {
   description: "Swap faces in photos and videos in seconds — no training required. Powered by InsightFace and ONNX, with optional TensorRT acceleration, multi-face targeting, enhancement pipelines, and a clean one-click interface.",
   icon: "icon.png",
   menu: async (kernel, info) => {
-    let installed = info.exists("app/env")
+    let installed = info.exists("app/run.py") && info.exists("app/env") && info.exists("app/env/.install-complete")
     let running = {
       install: info.running("install.js"),
       start: info.running("start.js"),
@@ -95,9 +95,9 @@ module.exports = {
           href: "link.js",
         }, {
           icon: "fa-regular fa-circle-xmark",
-          text: "<div><strong>Reset</strong><div>Revert to pre-install state</div></div>",
+          text: "<div><strong>Reset</strong><div>Remove Python environment only</div></div>",
           href: "reset.js",
-          confirm: "Are you sure you wish to reset the app?"
+          confirm: "Remove the Python environment? Models, settings and output will stay in place."
         }]
       }
     } else {

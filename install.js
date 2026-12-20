@@ -4,12 +4,10 @@ module.exports = {
   },
   run: [
     {
-      when: "{{!exists('app')}}",
+      when: "{{!exists('app/run.py')}}",
       method: "shell.run",
       params: {
-        message: [
-          "git clone --filter=blob:none --sparse https://github.com/renvvey/renvveyult2210.git _app_tmp && git -C _app_tmp sparse-checkout set app && mv _app_tmp/app app && rm -rf _app_tmp"
-        ]
+        message: "git ls-files --deleted -z -- app | git checkout-index -z --stdin"
       }
     },
     {
@@ -18,7 +16,7 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          "uv pip install -r requirements.txt"
+          "uv pip install -r requirements.txt filelock typing-extensions sympy==1.14.0 networkx jinja2 fsspec"
         ]
       }
     },
@@ -38,10 +36,9 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          "python download_models.py"
+          "python download_models.py && python -c \"import torch, torchvision, onnxruntime, gradio, cv2, insightface; from pathlib import Path; Path('env/.install-complete').touch()\""
         ]
       }
     }
   ]
 }
-

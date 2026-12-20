@@ -10,7 +10,17 @@ This project supports Windows, macOS and Linux.
 
 1. Install [Pinokio](https://pinokio.computer/) (works on Mac and Windows)
 2. Add this repository: `https://github.com/renvvey/renvveyult2210`
-3. Click **Install**
+3. Click **Install** and wait for model downloads and the import check to finish.
+4. Click **Start**. For photos, select **Auto Quality** with **DFL XSeg**.
+
+## Updating in Pinokio
+
+Stop the app before updating. Update uses a fast-forward Git pull and runs Install.
+If Git reports local changes, back them up and resolve them before trying again.
+Reset removes only the Python environment. It keeps models, output and settings.
+The first launch copies app/config.yaml to app/config.local.yaml for local settings.
+Keep the app directory intact when publishing changes. Never upload its files as a flat list.
+
 
 The correct torch and onnxruntime for your platform will be installed automatically, and models will be downloaded.
 
