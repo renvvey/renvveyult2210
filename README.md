@@ -1,4 +1,4 @@
-# Renvvey
+# renvveyult
 
 [Changelog](#changelog) • [Usage](#usage) • [Wiki](https://github.com/C0untFloyd/roop-unleashed/wiki)
 
@@ -51,7 +51,7 @@ Simply run the following command. It will check and install all dependencies if 
 - macOS: `sh runMacOS.sh`
 - Dockerfile - `docker build -t renvvey .`
 
-<a target="_blank" href="https://colab.research.google.com/github/renvvey/renvveyult2210/blob/app/Renvvey.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/renvvey/renvveyult2210/blob/app/renvveyult.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
   
@@ -75,7 +75,7 @@ Additional commandline arguments are currently unsupported and settings should b
 
 **16.9.2024** v4.2.8
 
-- Bugfix: Starting Renvvey without NVIDIA gpu but cuda option enabled
+- Bugfix: Starting renvveyult without NVIDIA gpu but cuda option enabled
 - Bugfix: Target Faces couldn't be moved left/right
 - Bugfix: Enhancement and upscaling working again in virtual cam
 - Corrupt videos caught when adding to target files, displaying warning msg
