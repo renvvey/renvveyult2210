@@ -1,6 +1,6 @@
 {
   "title": "renvveyult",
-  "description": "Swap faces in photos and videos in seconds — no training required. Powered by InsightFace and ONNX, with optional TensorRT acceleration, multi-face targeting, enhancement pipelines, and a clean one-click interface.",
+  "description": "renvveyult | Swap faces in photos and videos with InsightFace and ONNX.",
   "plugin": {
     "menu": []
   }

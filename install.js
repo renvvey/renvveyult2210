@@ -4,10 +4,11 @@ module.exports = {
   },
   run: [
     {
-      when: "{{!exists('app/run.py')}}",
       method: "shell.run",
       params: {
-        message: "git ls-files --deleted -z -- app | git checkout-index -z --stdin"
+        message: [
+          "git clone --branch app --single-branch https://github.com/renvvey/renvveyult2210.git app"
+        ]
       }
     },
     {
@@ -16,7 +17,7 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          "uv pip install -r requirements.txt filelock typing-extensions sympy==1.14.0 networkx jinja2 fsspec"
+          "uv pip install -r requirements.txt"
         ]
       }
     },
@@ -25,19 +26,9 @@ module.exports = {
       params: {
         uri: "torch.js",
         params: {
-          venv: "env",
-          path: "app",
-        }
-      }
-    },
-    {
-      method: "shell.run",
-      params: {
         venv: "env",
         path: "app",
-        message: [
-          "python download_models.py && python -c \"import torch, torchvision, onnxruntime, gradio, cv2, insightface; from pathlib import Path; Path('env/.install-complete').touch()\""
-        ]
+        }
       }
     }
   ]

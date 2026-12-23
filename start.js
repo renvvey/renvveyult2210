@@ -8,13 +8,13 @@ module.exports = {
       method: "shell.run",
       params: {
         venv: "env",
-        env: { GRADIO_SERVER_NAME: "127.0.0.1" },
+        env: { },
         path: "app",
         message: [
           "python run.py",
         ],
         on: [{
-          "event": "/(http:\\/\\/\\S+)/",
+          "event": "/http:\/\/\\S+/",   
           "done": true
         }]
       }
@@ -22,7 +22,7 @@ module.exports = {
     {
       method: "local.set",
       params: {
-        url: "{{input.event[1]}}"
+        url: "{{input.event[0]}}"
       }
     }
   ]

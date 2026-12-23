@@ -2,12 +2,13 @@ module.exports = {
   run: [{
     method: "shell.run",
     params: {
-      message: "git pull --ff-only"
+      message: "git pull"
     }
   }, {
-    method: "script.start",
+    method: "shell.run",
     params: {
-      uri: "install.js"
+      path: "app",
+      message: "git pull"
     }
   }]
 }
