@@ -1,8 +1,7 @@
-numpy>=1.26,<2.0
+numpy==1.24.2
 gradio==5.50.0
 fastapi
-opencv-contrib-python==4.11.0.86; python_version >= "3.9" and python_version < "3.13" and sys_platform == "win32" and platform_machine == "AMD64"
-opencv-python==4.9.0.80; python_version < "3.9" or python_version >= "3.13" or sys_platform != "win32" or platform_machine != "AMD64"
+opencv-python==4.9.0.80
 onnx==1.16.0
 insightface==0.7.3
 albucore==0.0.16
@@ -12,6 +11,3 @@ ftfy
 regex
 pyvirtualcam
 pydantic==2.10.6
-requests
-certifi
-mediapipe==0.10.21; python_version >= "3.9" and python_version < "3.13" and sys_platform == "win32" and platform_machine == "AMD64"
